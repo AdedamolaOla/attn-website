@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1440" height="753" viewBox="0 0 1440 753" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect id="Phone fades into the background" width="1440" height="753" fill="url(#paint0_linear_0_304)"/>
+<defs>
+<linearGradient id="paint0_linear_0_304" x1="720" y1="229" x2="720" y2="459.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F5FAF2" stop-opacity="0"/>
+<stop offset="0.3" stop-color="#F6FBF2" stop-opacity="0.227451"/>
+<stop offset="0.62" stop-color="#F9FCF1" stop-opacity="0.721569"/>
+<stop offset="1" stop-color="#FAFCF1"/>
+</linearGradient>
+</defs>
+</svg>
