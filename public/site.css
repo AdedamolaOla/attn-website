@@ -298,7 +298,8 @@ a:focus-visible, button:focus-visible {
 }
 .document-section p, .document-contact p { margin-block-start: 12px; }
 .document-content a {
-  color: var(--action);
+  color: var(--ink);
+  text-decoration: underline dotted;
   text-decoration-thickness: .08em;
   text-underline-offset: 3px;
 }
