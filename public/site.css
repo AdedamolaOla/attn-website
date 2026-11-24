@@ -52,7 +52,7 @@ a:focus-visible, button:focus-visible {
   align-items: center;
   overflow: hidden;
   min-block-size: 1165px;
-  padding: 54px 24px 118px;
+  padding: 54px 24px 111px;
   background: linear-gradient(181.168deg, #009ffe 1.227%, #fefff5 94.25%);
 }
 .hero::before {
@@ -134,7 +134,7 @@ a:focus-visible, button:focus-visible {
 
 .hero-content { position: relative; display: grid; justify-items: center; max-inline-size: 100%; text-align: center; }
 .hero h1 { max-inline-size: 587px; font-size: 48px; line-height: 1.2; font-weight: 700; letter-spacing: -.048em; color: rgb(0 0 0 / 93%); }
-.hero-description { max-inline-size: 340px; margin-block-start: 16px; font-size: 18px; line-height: 1.4; letter-spacing: -.04em; color: #434747; }
+.hero-description { max-inline-size: 340px; margin-block-start: 16px; font-size: 18px; line-height: 1.4; letter-spacing: -.04em; color: rgb(64 64 64 / 93%); }
 .signup { inline-size: min(436px, 100%); margin-block-start: 24px; }
 .signup-form, .signup-confirmation { text-align: start; }
 .signup-label { display: block; margin-block-end: 6px; font-size: 14px; line-height: 20px; font-weight: 600; color: #172632; }
@@ -187,7 +187,7 @@ a:focus-visible, button:focus-visible {
 .confirmation-icon { display: grid; flex: 0 0 32px; block-size: 32px; place-items: center; border-radius: 50%; color: #176043; background: #cdf0db; }
 @keyframes confirm { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-.features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 19.47px 24px; padding-block: 56px; }
+.features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18.94px 24px; padding-block: 56px; }
 .feature { container-type: inline-size; position: relative; display: flex; flex-direction: column; min-block-size: 535px; overflow: hidden; isolation: isolate; border-radius: 35.5px; }
 .feature--home { background: rgb(255 241 218 / 32%); }
 .feature--lock { background: rgb(162 228 255 / 32%); }
@@ -195,9 +195,9 @@ a:focus-visible, button:focus-visible {
 .feature--priority { background: rgb(255 218 218 / 32%); }
 .feature-copy { position: relative; z-index: 1; margin: 36px; min-block-size: 101.47px; }
 .feature--art-first .feature-copy { margin-block-start: auto; }
-.feature-copy h2 { font-size: 24px; line-height: 34.328px; font-weight: 700; letter-spacing: -.03em; }
-.feature-copy p { margin-block-start: 4px; font-size: 18px; line-height: 28.409px; letter-spacing: -.003em; color: var(--body); }
-.feature--mac .feature-copy p { margin-block-start: 9.47px; }
+.feature-copy h2 { font-size: 18px; line-height: 34.328px; font-weight: 700; letter-spacing: -.03em; }
+.feature-copy p { margin-block-start: 4px; font-size: 16px; line-height: 28.409px; letter-spacing: -.003em; color: var(--body); }
+.feature--mac .feature-copy p { margin-block-start: 9.47px; font-size: 18px; }
 .feature--priority .feature-copy p { margin-block-start: 8px; }
 .feature-art { position: absolute; z-index: -1; inset: 0; overflow: hidden; }
 .feature-art picture { position: absolute; max-inline-size: none; }
@@ -224,10 +224,14 @@ a:focus-visible, button:focus-visible {
 .info p { margin-block-start: 12px; }
 .info a { text-underline-offset: 3px; }
 
+@media (min-width: 681px) {
+  .hero-brand { translate: 5.5px 0; }
+  .hero-art, .hero-content { inset-inline-start: 1px; }
+}
 @media (min-width: 681px) and (max-width: 1140px) {
   .feature-copy { margin-inline: 24px; }
-  .feature-copy h2 { font-size: 22px; line-height: 28px; }
-  .feature-copy p { font-size: 16px; line-height: 24px; }
+  .feature-copy h2 { line-height: 28px; }
+  .feature-copy p, .feature--mac .feature-copy p { font-size: 16px; line-height: 24px; }
 }
 @media (min-width: 681px) and (max-width: 790px) {
   .hero-art { scale: .88; transform-origin: center top; margin-block-end: -72px; }
