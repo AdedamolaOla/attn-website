@@ -78,8 +78,8 @@ a:focus-visible, button:focus-visible {
   inset: 69px auto auto 140px;
   inline-size: 486px;
   block-size: 991.5px;
-  mask: linear-gradient(#fff 0 0) 0 0 / 100% 753px no-repeat,
-    url('/assets/hero-mask.svg') -482px 0 / 1440px 753px no-repeat;
+  mask: linear-gradient(#fff 0 0) 0 0 / 100% 850px no-repeat,
+    url('/assets/hero-mask.svg') -482px 0 / 1440px 850px no-repeat;
   mask-composite: exclude;
   clip-path: inset(0 0 47% 0);
 }
