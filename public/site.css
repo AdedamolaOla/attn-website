@@ -139,20 +139,20 @@ a:focus-visible, button:focus-visible {
     --enter-distance: 28px;
     --enter-delay: 0ms;
     animation: hero-enter var(--enter-duration) cubic-bezier(.2, .65, .3, 1) var(--enter-delay) backwards,
-      hero-bounce var(--bounce-period) ease-in-out calc(var(--enter-delay) + var(--enter-duration)) 2;
+      hero-bounce var(--bounce-period) ease-in-out calc(var(--enter-delay) + var(--enter-duration)) infinite;
   }
-  .hero-phone { --bounce-period: 1.65s; --bounce-lift: -6px; --bounce-dip: 3px; }
+  .hero-phone { --bounce-period: 3.8s; --bounce-lift: -6px; --bounce-dip: 3px; }
   .credit-card {
     --enter-delay: 110ms;
     --enter-x: calc(-1 * var(--enter-distance));
-    --bounce-period: 1.55s;
+    --bounce-period: 3.2s;
     --bounce-lift: -9px;
     --bounce-dip: 4px;
   }
   .flight-card, .flight-mobile {
     --enter-delay: 205ms;
     --enter-x: var(--enter-distance);
-    --bounce-period: 1.72s;
+    --bounce-period: 3.55s;
     --bounce-lift: -8px;
     --bounce-dip: 5px;
   }
