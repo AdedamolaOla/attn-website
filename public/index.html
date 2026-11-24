@@ -14,6 +14,7 @@
   <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site.css">
+  <script type="module" src="/hero-motion.js"></script>
   <script type="module" src="/signup.js"></script>
 </head>
 <body>
@@ -26,27 +27,33 @@
         </picture>
       </header>
 
-      <div class="hero-art" aria-hidden="true">
-        <picture class="hero-phone">
-          <source srcset="/assets/hero-iphone.webp" type="image/webp">
-          <img src="/assets/hero-iphone.png" width="972" height="1983" alt="" fetchpriority="high">
-        </picture>
-        <img class="credit-card" src="/assets/credit-card.png" width="724" height="337" alt="">
-        <img class="flight-mobile" src="/assets/flight-mobile.png" width="579" height="284" alt="">
-        <div class="flight-card">
-          <div class="flight-card__summary">
-            <div class="flight-card__icon"><img src="/assets/air-canada.png" width="420" height="420" alt=""></div>
-            <div>
-              <p class="flight-card__title">Flight check-in</p>
-              <p class="flight-card__time">Closes in 30mins</p>
-              <p class="flight-card__sender">Air Canada</p>
+      <div class="hero-art">
+        <div aria-hidden="true">
+          <picture class="hero-phone hero-piece">
+            <source srcset="/assets/hero-iphone.webp" type="image/webp">
+            <img src="/assets/hero-iphone.png" width="972" height="1983" alt="" fetchpriority="high">
+          </picture>
+          <img class="credit-card hero-piece" src="/assets/credit-card.png" width="724" height="337" alt="">
+          <img class="flight-mobile hero-piece" src="/assets/flight-mobile.png" width="579" height="284" alt="">
+          <div class="flight-card hero-piece">
+            <div class="flight-card__summary">
+              <div class="flight-card__icon"><img src="/assets/air-canada.png" width="420" height="420" alt=""></div>
+              <div>
+                <p class="flight-card__title">Flight check-in</p>
+                <p class="flight-card__time">Closes in 30mins</p>
+                <p class="flight-card__sender">Air Canada</p>
+              </div>
+            </div>
+            <div class="flight-card__actions">
+              <span>Reviewed</span><span>Open in Gmail</span>
+              <span class="flight-card__more"><img src="/assets/priority-more.svg" alt=""></span>
             </div>
           </div>
-          <div class="flight-card__actions">
-            <span>Reviewed</span><span>Open in Gmail</span>
-            <span class="flight-card__more"><img src="/assets/priority-more.svg" alt=""></span>
-          </div>
         </div>
+        <button class="hero-motion-toggle" type="button" aria-label="Pause hero animation" aria-pressed="false" hidden>
+          <svg class="motion-pause-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6v12m6-12v12"/></svg>
+          <svg class="motion-play-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M9 5.5v13l10-6.5z"/></svg>
+        </button>
       </div>
 
       <div class="hero-content">
