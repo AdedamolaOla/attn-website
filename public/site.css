@@ -262,6 +262,77 @@ a:focus-visible, button:focus-visible {
 .info p { margin-block-start: 12px; }
 .info a { text-underline-offset: 3px; }
 
+.privacy-page {
+  min-block-size: 100vh;
+  background: linear-gradient(180deg, #dff4ff, #effafd 146px, var(--canvas) 372px);
+}
+.privacy-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 32px;
+}
+.privacy-brand img { inline-size: 90px; block-size: auto; }
+.privacy-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 44px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.privacy-home:hover { text-decoration: underline; text-underline-offset: 4px; }
+.privacy-content {
+  inline-size: min(704px, calc(100% - 48px));
+  margin-inline: auto;
+  padding-block: 76px 112px;
+  color: var(--body);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.privacy-intro h1 {
+  color: var(--ink);
+  font-size: clamp(40px, 7vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -.065em;
+}
+.privacy-date { margin-block-start: 12px; font-size: 14px; line-height: 22px; }
+.privacy-lead { max-inline-size: 565px; margin-block-start: 24px; font-size: 18px; line-height: 30px; }
+.privacy-sections { margin-block-start: 48px; }
+.privacy-section { border-block-start: 1px solid #dbe5e3; padding-block: 28px; }
+.privacy-content h2 {
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: -.035em;
+}
+.privacy-section p, .privacy-contact p { margin-block-start: 12px; }
+.privacy-content a {
+  color: var(--action);
+  text-decoration-thickness: .08em;
+  text-underline-offset: 3px;
+}
+.privacy-contact {
+  margin-block-start: 28px;
+  border: 1px solid #d3e7ef;
+  border-radius: 22px;
+  padding: 28px;
+  background: #edf8fd;
+}
+.privacy-contact > a { display: inline-block; margin-block-start: 12px; font-weight: 600; }
+
+@media (max-width: 680px) {
+  .privacy-header.site-width { inline-size: calc(100% - 48px); padding-block: 20px; }
+  .privacy-brand img { inline-size: 72px; }
+  .privacy-content { padding-block: 48px 64px; }
+  .privacy-lead { margin-block-start: 20px; font-size: 17px; line-height: 27px; }
+  .privacy-sections { margin-block-start: 36px; }
+  .privacy-contact { padding: 22px; }
+}
+
 @media (min-width: 681px) {
   .hero-brand { translate: 5.5px 0; }
   .hero-art, .hero-content { inset-inline-start: 1px; }

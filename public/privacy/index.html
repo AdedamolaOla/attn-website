@@ -1,18 +1,70 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policy — attn</title>
-<link rel="stylesheet" href="/site.css">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — attn</title>
+  <meta name="description" content="What attn accesses in Gmail, how optional AI analysis works, and what stays on your iPhone.">
+  <link rel="canonical" href="https://www.meetattn.com/privacy/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css">
 </head>
-<body><main class="info">
-<a href="/" aria-label="attn home"><img src="/assets/logo.svg" width="118" height="55" alt="attn"></a>
-<h1>Privacy Policy</h1>
-<p>This notice covers the attn beta waitlist on meetattn.com.</p>
-<h2>What we collect</h2><p>When you join the waitlist, we store the email address you enter and the time you signed up. We use that information to manage the waitlist and contact you about iPhone beta access.</p>
-<h2>Where it’s stored</h2><p>We use private Vercel storage for waitlist records. This website does not connect to your Gmail account or access your inbox.</p>
-<h2>Your choices</h2><p>To ask about your waitlist information or request removal, use the <a href="/support/">Support</a> page.</p>
-</main></body>
+<body class="privacy-page">
+  <header class="privacy-header site-width">
+    <a class="privacy-brand" href="/" aria-label="attn home">
+      <img src="/assets/logo.svg" width="118" height="55" alt="attn">
+    </a>
+    <a class="privacy-home" href="/"><span aria-hidden="true">←</span> Back to home</a>
+  </header>
+
+  <main class="privacy-content">
+    <header class="privacy-intro">
+      <h1>Privacy Policy</h1>
+      <p class="privacy-date">Last updated <time datetime="2026-11-24">November 24, 2026</time></p>
+      <p class="privacy-lead">How attn handles your Gmail data, what stays on your iPhone, and what we collect when you join the beta.</p>
+    </header>
+
+    <div class="privacy-sections">
+      <section class="privacy-section" aria-labelledby="gmail">
+        <h2 id="gmail">Connecting Gmail</h2>
+        <p>You sign in directly with Google. attn never receives or stores your Google password. Google Sign-In keeps your session credentials in your iPhone’s Keychain so you can stay signed in.</p>
+        <p>With your permission, attn gets read-only access to Gmail. It uses your Google profile name and email address to show which account is connected. It reads recent email subjects, sender details, dates, and message text to find things that need your attention.</p>
+      </section>
+
+      <section class="privacy-section" aria-labelledby="ai">
+        <h2 id="ai">How AI analysis works</h2>
+        <p>You can choose on-device analysis or opt in to AI analysis. If you opt in, attn sends selected subjects, sender details, dates, and message excerpts, including recent replies from the same thread, through its Vercel-hosted service to OpenAI. The analysis uses your time zone to interpret dates and deadlines. Attachments are excluded.</p>
+        <p>attn uses this analysis to better understand the requested action and when it’s due. The service verifies the request with a temporary Google identity token and does not keep a copy of your inbox or raw email bodies. Under its standard API policy, OpenAI may keep some content for abuse monitoring for up to 30 days, or longer if legally required. <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI API data controls</a></p>
+      </section>
+
+      <section class="privacy-section" aria-labelledby="on-device">
+        <h2 id="on-device">What stays on your iPhone</h2>
+        <p>attn keeps the priorities it finds, such as action titles and deadlines, on your device so you can see them in the app. Related details may appear in attn widgets or Live Activities you use on your Home or Lock Screen.</p>
+      </section>
+
+      <section class="privacy-section" aria-labelledby="waitlist">
+        <h2 id="waitlist">The beta waitlist</h2>
+        <p>When you join the waitlist on meetattn.com, we save the email address you enter and the signup time in private Vercel storage. We use them to manage the waitlist and contact you about beta access.</p>
+      </section>
+
+      <section class="privacy-section" aria-labelledby="choices">
+        <h2 id="choices">Your choices</h2>
+        <p>To stop inbox analysis, open <strong>Account</strong> in attn and disconnect Gmail. This revokes attn’s Gmail access and clears the saved priorities and AI preference on your device. You can reconnect and choose on-device analysis.</p>
+        <p>You can contact us to ask for access to, correction of, or deletion of information you’ve shared with attn, including your waitlist record.</p>
+      </section>
+
+      <section class="privacy-section" aria-labelledby="google-data">
+        <h2 id="google-data">Google user data</h2>
+        <p>attn uses Google user data to provide the inbox features described here. We don’t sell this data, use it for advertising, or use it to train general-purpose AI models. Our use and transfer of information from Google APIs follows Google’s policy, including its Limited Use requirements. <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a></p>
+      </section>
+    </div>
+
+    <section class="privacy-contact" aria-labelledby="contact">
+      <h2 id="contact">Questions about privacy?</h2>
+      <p>Get in touch if you have a question about your data or want to make a privacy request.</p>
+      <a href="mailto:hello@meetattn.com">hello@meetattn.com</a>
+    </section>
+  </main>
+</body>
 </html>
