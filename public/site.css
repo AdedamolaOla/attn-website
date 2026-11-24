@@ -285,13 +285,12 @@ a:focus-visible, button:focus-visible {
   .hero {
     min-block-size: 0;
     padding: 0 0 36px;
-    gap: 13px;
     background: linear-gradient(#009ffe 0%, #30b6f8 23%, #95dbf6 51%, #d9f1f2 76%, var(--canvas) 100%);
   }
   .hero::before { display: none; }
   .hero-brand { min-block-size: 104.28px; }
   .hero-brand img { inline-size: 85.99px; }
-  .hero-art { inline-size: min(390px, 100%); block-size: 328px; }
+  .hero-art { inline-size: min(390px, 100%); block-size: 295px; margin-block-start: 13px; }
   .hero-phone {
     inset: 28px auto auto calc(50% - 122.16px);
     inline-size: 240.57px;
