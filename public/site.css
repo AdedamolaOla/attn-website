@@ -262,15 +262,15 @@ a:focus-visible, button:focus-visible {
 .info p { margin-block-start: 12px; }
 .info a { text-underline-offset: 3px; }
 
-.privacy-page {
-  --privacy-gradient-midpoint: 134px;
-  --privacy-gradient-end: 340px;
+.document-page {
+  --document-gradient-midpoint: 134px;
+  --document-gradient-end: 340px;
   min-block-size: 100vh;
-  background: linear-gradient(180deg, #dff4ff, #effafd var(--privacy-gradient-midpoint), var(--canvas) var(--privacy-gradient-end));
+  background: linear-gradient(180deg, #dff4ff, #effafd var(--document-gradient-midpoint), var(--canvas) var(--document-gradient-end));
 }
-.privacy-brand { display: block; inline-size: fit-content; margin-block-end: 56px; }
-.privacy-brand img { inline-size: 90px; block-size: auto; }
-.privacy-content {
+.document-brand { display: block; inline-size: fit-content; margin-block-end: 56px; }
+.document-brand img { inline-size: 90px; block-size: auto; }
+.document-content {
   inline-size: min(704px, calc(100% - 48px));
   margin-inline: auto;
   padding-block: 76px 112px;
@@ -278,50 +278,50 @@ a:focus-visible, button:focus-visible {
   line-height: 1.7;
   overflow-wrap: anywhere;
 }
-.privacy-intro h1 {
+.document-intro h1 {
   color: var(--ink);
   font-size: 48px;
   font-weight: 600;
   line-height: 68px;
   letter-spacing: -4.16px;
 }
-.privacy-date { margin-block-start: 12px; font-size: 14px; line-height: 22px; }
-.privacy-lead { max-inline-size: 565px; margin-block-start: 24px; font-size: 18px; line-height: 30px; }
-.privacy-sections { margin-block-start: 48px; }
-.privacy-section { padding-block: 16px; }
-.privacy-content h2 {
+.document-date { margin-block-start: 12px; font-size: 14px; line-height: 22px; }
+.document-lead { max-inline-size: 565px; margin-block-start: 24px; font-size: 18px; line-height: 30px; }
+.document-sections { margin-block-start: 48px; }
+.document-section { padding-block: 16px; }
+.document-content h2 {
   color: var(--ink);
   font-size: 24px;
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: -.035em;
 }
-.privacy-section p, .privacy-contact p { margin-block-start: 12px; }
-.privacy-content a {
+.document-section p, .document-contact p { margin-block-start: 12px; }
+.document-content a {
   color: var(--action);
   text-decoration-thickness: .08em;
   text-underline-offset: 3px;
 }
-.privacy-contact {
+.document-contact {
   margin-block-start: 28px;
   border: 1px solid #f2f2f7;
   border-radius: 22px;
   padding: 28px;
   background: #fff;
 }
-.privacy-contact h2 { font-weight: 600; }
-.privacy-contact > a { display: inline-block; margin-block-start: 12px; font-weight: 600; }
+.document-contact h2 { font-weight: 600; }
+.document-contact > a { display: inline-block; margin-block-start: 12px; font-weight: 600; }
 
 @media (max-width: 680px) {
-  .privacy-page { --privacy-gradient-midpoint: 138px; --privacy-gradient-end: 351px; }
-  .privacy-brand { margin-block-end: 40px; }
-  .privacy-brand img { inline-size: 72px; }
-  .privacy-content { padding-block: 48px 64px; }
-  .privacy-intro h1 { font-size: 36px; line-height: 42px; letter-spacing: -2.6px; }
-  .privacy-lead { margin-block-start: 20px; font-size: 17px; line-height: 27px; }
-  .privacy-lead-break { display: none; }
-  .privacy-sections { margin-block-start: 36px; }
-  .privacy-contact { padding: 22px; border-color: #e5e7eb; }
+  .document-page { --document-gradient-midpoint: 138px; --document-gradient-end: 351px; }
+  .document-brand { margin-block-end: 40px; }
+  .document-brand img { inline-size: 72px; }
+  .document-content { padding-block: 48px 64px; }
+  .document-intro h1 { font-size: 36px; line-height: 42px; letter-spacing: -2.6px; }
+  .document-lead { margin-block-start: 20px; font-size: 17px; line-height: 27px; }
+  .document-lead-break { display: none; }
+  .document-sections { margin-block-start: 36px; }
+  .document-contact { padding: 22px; border-color: #e5e7eb; }
 }
 
 @media (min-width: 681px) {
