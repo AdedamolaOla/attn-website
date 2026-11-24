@@ -20,6 +20,12 @@ function showEmailError(message = '') {
   }
 }
 
+function showSubmitError(message = 'We couldn’t save your email. Try again.') {
+  buttonText.textContent = 'Try again';
+  submitError.textContent = message;
+  submitError.hidden = false;
+}
+
 function setSubmitting(value) {
   submitting = value;
   button.disabled = value;
@@ -63,25 +69,26 @@ form.addEventListener('submit', async (event) => {
       signal: AbortSignal.timeout(12_000),
     });
 
-    if (response.status === 400) {
-      setSubmitting(false);
-      showEmailError('Enter a valid email address.');
+    const result = await response.json().catch(() => null);
+    const message = typeof result?.message === 'string' ? result.message : undefined;
+    setSubmitting(false);
+
+    if (response.status === 400 || response.status === 422) {
+      showEmailError(message ?? 'Enter a valid email address.');
       email.focus();
       return;
     }
 
-    if (!response.ok) throw new Error('Signup failed');
-    const result = await response.json();
-    if (result.ok !== true) throw new Error('Signup was not confirmed');
+    if (!response.ok || result?.ok !== true) {
+      showSubmitError(message);
+      return;
+    }
 
-    setSubmitting(false);
     form.hidden = true;
     confirmation.hidden = false;
     confirmation.focus({ preventScroll: true });
   } catch {
     setSubmitting(false);
-    buttonText.textContent = 'Try again';
-    submitError.textContent = 'We couldn’t save your email. Try again.';
-    submitError.hidden = false;
+    showSubmitError();
   }
 });

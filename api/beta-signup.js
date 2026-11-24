@@ -1,7 +1,10 @@
 import { createHash } from 'node:crypto';
+import { Resolver } from 'node:dns/promises';
 import { head, put } from '@vercel/blob';
 
 const emailPattern = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i;
+const invalidDomain = 'That email domain doesn’t appear to accept email. Check your address and try again.';
+const domainCheckUnavailable = 'We couldn’t check your email address right now. Try again in a moment.';
 const notSaved = 'We couldn’t save your email. Try again.';
 
 async function readEmail(request) {
@@ -32,6 +35,29 @@ async function readEmail(request) {
   return contentType === 'application/json' ? JSON.parse(raw)?.email : new URLSearchParams(raw).get('email');
 }
 
+export async function domainAcceptsMail(domain, resolver = new Resolver({ timeout: 1_500, tries: 1 })) {
+  let mailServers = [];
+  try {
+    mailServers = await resolver.resolveMx(domain);
+  } catch (error) {
+    if (error.code === 'ENOTFOUND') return false;
+    if (error.code !== 'ENODATA') throw error;
+  }
+
+  if (mailServers.length > 0) {
+    return mailServers.some(({ exchange }) => exchange && exchange !== '.');
+  }
+
+  // SMTP falls back to the domain's own address when it has no MX records.
+  const addresses = await Promise.allSettled([resolver.resolve4(domain), resolver.resolve6(domain)]);
+  if (addresses.some((result) => result.status === 'fulfilled' && result.value.length > 0)) return true;
+
+  const lookupFailure = addresses.find((result) =>
+    result.status === 'rejected' && !['ENODATA', 'ENOTFOUND'].includes(result.reason.code));
+  if (lookupFailure) throw lookupFailure.reason;
+  return false;
+}
+
 export async function persistSignup(email) {
   const identifier = createHash('sha256').update(email).digest('hex');
   const pathname = `beta-signups/${identifier}.json`;
@@ -48,7 +74,7 @@ export async function persistSignup(email) {
   }
 }
 
-export function createSignupHandler(save) {
+export function createSignupHandler(save, checkDomain = domainAcceptsMail) {
   return async function signup(request) {
     const acceptsJson = request.headers.get('accept')?.includes('application/json');
     function reply(status, message) {
@@ -77,9 +103,15 @@ export function createSignupHandler(save) {
     }
 
     const email = typeof value === 'string' ? value.trim().toLowerCase() : '';
-    const local = email.split('@')[0];
+    const [local, domain] = email.split('@');
     if (email.length > 254 || local.length > 64 || local.startsWith('.') || local.endsWith('.') ||
         local.includes('..') || !emailPattern.test(email)) return reply(400, 'Enter a valid email address.');
+
+    try {
+      if (!(await checkDomain(domain))) return reply(422, invalidDomain);
+    } catch {
+      return reply(503, domainCheckUnavailable);
+    }
 
     try {
       await save(email);
